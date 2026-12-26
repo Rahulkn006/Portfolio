@@ -1,0 +1,42 @@
+
+/* 3D perspective for each door */
+.capability-door {
+  perspective: 1200px;
+}
+
+.door-frame {
+  transform-style: preserve-3d;
+}
+
+/* Door opening animation */
+.door-face {
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transform-style: preserve-3d;
+  transition:
+    transform 800ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 500ms ease;
+}
+
+/* Rotate the door when selected */
+.capability-door.is-open .door-face {
+  transform: rotateY(-18deg);
+  box-shadow: 18px 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle hover movement */
+.capability-door:hover .door-face {
+  box-shadow: 0 15px 35px rgba(177, 138, 90, 0.1);
+}
+
+/* Door handle depth */
+.door-handle {
+  transform-style: preserve-3d;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .door-face {
+    transition: none;
+  }
+}
