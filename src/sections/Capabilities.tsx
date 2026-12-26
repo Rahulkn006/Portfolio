@@ -10,8 +10,6 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import "./Capabilities.css";
-
 type Capability = {
   id: string;
   number: string;
@@ -116,6 +114,16 @@ const capabilities: Capability[] = [
   },
 ];
 
+const projectSources: Record<string, string> = {
+  "AI Productivity Hub": "https://github.com/Rahulkn006/AI-Productivity-Hub",
+  "AI Resume Builder": "https://github.com/Rahulkn006/Ai-resume-builder",
+  GitNews: "https://github.com/Rahulkn006/gitnews",
+  "Disney+ Hotstar Dashboard":
+    "https://github.com/Rahulkn006/power-bi-dashboard/tree/main/hotstar%20project%20dash",
+  GlobeTrack:
+    "https://github.com/Rahulkn006/Real-Time-Logistics-Intelligence",
+};
+
 export default function Capabilities() {
   const [activeId, setActiveId] = useState<string | null>(null);
 
@@ -145,15 +153,15 @@ export default function Capabilities() {
               </span>
             </h2>
 
-            <p className="max-w-sm text-sm leading-7 text-white/50">
-              Five areas that shape my technical journey. Open a door to
-              explore the technologies and projects behind each one.
+            <p className="max-w-sm text-sm leading-7 text-white/55">
+              Five areas across product development, AI and data. Open a topic
+              to see the tools and related projects.
             </p>
           </div>
         </div>
 
-        {/* Five interactive doors */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Capability overview */}
+        <div className="grid grid-cols-1 gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((capability) => {
             const Icon = capability.icon;
             const isActive = activeId === capability.id;
@@ -166,64 +174,41 @@ export default function Capabilities() {
                   setActiveId(isActive ? null : capability.id)
                 }
                 aria-expanded={isActive}
-                className={`capability-door group w-full text-left ${
-                  isActive ? "is-open" : ""
-                }`}
+                aria-controls="capability-details"
+                className={`group min-h-[230px] bg-[#0d0d0c] p-6 text-left transition-colors hover:bg-[#14120f] sm:p-7 ${isActive ? "bg-[#17130e]" : ""}`}
               >
-                <div className="door-frame relative">
-
-                  {/* Door surface */}
-                  <div className="door-face relative flex h-[290px] flex-col justify-between overflow-hidden border border-[#8C704C]/40 bg-gradient-to-br from-[#24211D] via-[#151413] to-[#0C0C0C] p-5 shadow-xl">
-
-                    {/* Decorative door lines */}
-                    <div className="pointer-events-none absolute inset-3 border border-[#B18A5A]/20" />
-                    <div className="pointer-events-none absolute inset-x-7 top-1/2 border-t border-[#B18A5A]/20" />
-
-                    <div className="relative z-10 flex items-start justify-between">
-                      <span className="text-xs tracking-[0.2em] text-[#B18A5A]">
-                        {capability.number}
-                      </span>
-
-                      <Icon
-                        size={23}
-                        strokeWidth={1.3}
-                        className="text-[#C19A69]/80 transition-colors duration-300 group-hover:text-[#E4C69D]"
-                      />
-                    </div>
-
-                    <div className="relative z-10 pr-5">
-                      <h3 className="text-xl font-medium leading-snug">
-                        {capability.title}
-                      </h3>
-
-                      <p className="mt-3 text-xs uppercase tracking-[0.2em] text-white/40">
-                        {isActive ? "Selected" : "Explore"}
-                      </p>
-                    </div>
-
-                    {/* Door handle */}
-                    <div className="door-handle absolute right-4 top-1/2 z-10 h-12 w-1.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#E2C69D] via-[#9C754A] to-[#60472D] shadow-lg" />
-
-                    <div className="relative z-10 flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-white/35">
-                        {isActive ? "Close door" : "Open door"}
-                      </span>
-
-                      <ArrowUpRight
-                        size={15}
-                        className="text-[#B18A5A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                      />
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[0.2em] text-[#B18A5A]">
+                    {capability.number}
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B18A5A]/25 text-[#D1AD7B] transition-colors group-hover:bg-[#B18A5A]/10">
+                    <Icon size={19} strokeWidth={1.5} />
+                  </span>
                 </div>
+                <h3 className="mt-7 text-xl font-medium leading-snug">
+                  {capability.title}
+                </h3>
+                <p className="mt-3 min-h-[4.5rem] text-sm leading-6 text-white/55">
+                  {capability.description}
+                </p>
+                <span className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-[#B18A5A]">
+                  {isActive ? "Hide details" : "Explore skills"}
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Details revealed after clicking a door */}
+        {/* Expanded skills and related projects */}
         {activeCapability && (
-          <div className="mt-8 border border-[#B18A5A]/30 bg-[#121110] p-6 sm:p-9">
+          <div
+            id="capability-details"
+            className="mt-8 scroll-mt-28 border border-[#B18A5A]/30 bg-[#121110] p-6 sm:p-9"
+          >
 
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
               <div>
@@ -275,16 +260,28 @@ export default function Capabilities() {
 
                 <div className="space-y-3">
                   {activeCapability.projects.map((project) => (
-                    <div
-                      key={project}
-                      className="flex items-center justify-between border-b border-white/10 pb-3 text-sm text-white/75"
-                    >
-                      {project}
-                      <ArrowUpRight
-                        size={15}
-                        className="text-[#B18A5A]"
-                      />
-                    </div>
+                    projectSources[project] ? (
+                      <a
+                        key={project}
+                        href={projectSources[project]}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between border-b border-white/10 pb-3 text-sm text-white/75 transition-colors hover:text-[#D6B58A]"
+                      >
+                        {project}
+                        <ArrowUpRight size={15} className="text-[#B18A5A]" />
+                      </a>
+                    ) : (
+                      <div
+                        key={project}
+                        className="border-b border-white/10 pb-3 text-sm text-white/55"
+                      >
+                        {project}{" "}
+                        <span className="text-xs text-white/35">
+                          (source link unavailable)
+                        </span>
+                      </div>
+                    )
                   ))}
                 </div>
               </div>

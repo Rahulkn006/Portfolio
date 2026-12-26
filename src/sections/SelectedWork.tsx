@@ -26,6 +26,7 @@ type Project = {
   highlights: string[];
   technologies: string[];
   categories: Category[];
+  repositoryUrl?: string;
   note?: string;
   icon: typeof Code2;
 };
@@ -42,33 +43,34 @@ const projects: Project[] = [
   {
     number: "01",
     title: "AI Productivity Hub",
-    subtitle: "AI-powered productivity platform",
+    subtitle: "One workspace for everyday AI workflows",
     description:
-      "A collection of AI-powered tools designed to make everyday digital tasks easier.",
+      "A Next.js workspace with dashboard areas for notes, YouTube summaries, AI job search and resume building.",
     overview:
-      "A productivity platform bringing multiple tools together, including a notes saver, YouTube summarizer, job search and AI resume-building features.",
+      "The repository contains a Supabase-backed dashboard with separate routes for organizing notes, generating structured YouTube summaries, reviewing job-search history and using a resume builder.",
     highlights: [
-      "Notes saving and organization",
-      "YouTube video summarization",
-      "Job search functionality",
-      "AI-assisted resume creation",
+      "Notes saver with folders and summaries",
+      "YouTube transcript extraction and structured summaries",
+      "AI job-search workflow and saved search history",
+      "Resume-building workflow inside the dashboard",
     ],
-    technologies: ["React", "Next.js", "AI API Integration"],
+    technologies: ["Next.js", "TypeScript", "Supabase", "AI SDK"],
     categories: ["Full Stack", "AI & ML"],
+    repositoryUrl: "https://github.com/Rahulkn006/AI-Productivity-Hub",
     icon: Layers3,
   },
   {
     number: "02",
     title: "DocuMind AI",
-    subtitle: "Retrieval-Augmented Generation",
+    subtitle: "Document-grounded question answering concept",
     description:
       "A RAG chatbot concept designed to answer questions using document-based context.",
     overview:
-      "An AI document assistant built around the idea of retrieval-augmented generation, connecting document context with language-model responses.",
+      "A portfolio concept for document-grounded question answering. The public source repository is not currently linked, so implementation details and a live demo cannot be independently verified here.",
     highlights: [
       "Document-oriented question answering",
-      "Retrieval-Augmented Generation concept",
-      "Context-aware AI responses",
+      "Document-oriented question-answering concept",
+      "Retrieval-augmented generation workflow",
     ],
     technologies: ["RAG", "LLMs", "Prompt Engineering"],
     categories: ["AI & ML"],
@@ -104,14 +106,16 @@ const projects: Project[] = [
     description:
       "A Power BI dashboard for exploring streaming-catalogue information through interactive visuals.",
     overview:
-      "A dashboard exploring content type, country, director, rating and genre fields through charts, cards and catalogue views.",
+      "A Power BI report artifact for exploring a streaming catalogue. The repository currently exposes the report file and a screenshot, but no project documentation, so the exact measures and data model are not described as validated features.",
     highlights: [
       "Content type and genre exploration",
-      "Country-based visual analysis",
-      "Director and rating views",
+      "Power BI report file included in the repository",
+      "A dashboard screenshot is available for a quick preview",
     ],
     technologies: ["Power BI", "Data Visualization"],
     categories: ["Data & BI"],
+    repositoryUrl:
+      "https://github.com/Rahulkn006/power-bi-dashboard/tree/main/hotstar%20project%20dash",
     icon: BarChart3,
   },
   {
@@ -136,6 +140,7 @@ const projects: Project[] = [
       "Streamlit",
     ],
     categories: ["Data Engineering", "Data & BI", "AI & ML"],
+    repositoryUrl: "https://github.com/Rahulkn006/Real-Time-Logistics-Intelligence",
     note: "A simulated prototype, not a live cloud or real-time streaming deployment.",
     icon: Database,
   },
@@ -144,13 +149,13 @@ const projects: Project[] = [
     title: "GitNews",
     subtitle: "Developer news & GitHub intelligence",
     description:
-      "A developer-focused platform bringing repository trends and technology news together.",
+      "A multi-app developer discovery project with repository trends and news interfaces. Some news content is marked as mock data in the current source, so that feed remains a work in progress.",
     overview:
-      "A broader developer-intelligence platform exploring trending GitHub repositories, technical news and tools for discovering engineering activity.",
+      "A multi-app developer discovery project with repository trend interfaces and news views. The source currently marks some news content as mock data, so that part should be treated as a work in progress.",
     highlights: [
       "Trending GitHub repository discovery",
-      "Technology and developer news",
-      "Repository-focused exploration",
+      "Repository trend and discovery interfaces",
+      "News views are present; some entries are mock content in the current source",
     ],
     technologies: [
       "Astro",
@@ -160,6 +165,7 @@ const projects: Project[] = [
       "Tailwind CSS",
     ],
     categories: ["Full Stack"],
+    repositoryUrl: "https://github.com/Rahulkn006/gitnews",
     icon: Code2,
   },
   {
@@ -169,7 +175,7 @@ const projects: Project[] = [
     description:
       "A guided resume builder with AI-powered content improvements and ATS-style feedback.",
     overview:
-      "A web application that helps users create tailored resumes, improve written content, explore templates and receive AI-generated resume feedback.",
+      "A Next.js resume-builder workflow with sections for personal details, summary, education, skills, projects, experience and a target role. Its repository documents AI-assisted writing, template previews, PDF export and ATS-style feedback; that score is guidance, not a validated hiring-system result.",
     highlights: [
       "Guided resume creation workflow",
       "AI-assisted summary and experience improvements",
@@ -184,6 +190,7 @@ const projects: Project[] = [
       "Supabase",
     ],
     categories: ["Full Stack", "AI & ML"],
+    repositoryUrl: "https://github.com/Rahulkn006/Ai-resume-builder",
     note: "The resume score is AI-generated feedback, not a validated ATS test.",
     icon: Layers3,
   },
@@ -258,9 +265,8 @@ export default function SelectedWork() {
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-6 text-white/45">
-            A selection of projects across software development,
-            artificial intelligence and data.
+          <p className="max-w-sm text-sm leading-6 text-white/55">
+            Selected work across web apps, AI experiments and data projects. Open a project for its scope, stack and available source code.
           </p>
         </div>
 
@@ -283,8 +289,8 @@ export default function SelectedWork() {
           ))}
         </div>
 
-        {/* Project grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Project list */}
+        <div className="divide-y divide-white/10 border-y border-white/10">
           {visibleProjects.map((project) => {
             const Icon = project.icon;
 
@@ -293,37 +299,40 @@ export default function SelectedWork() {
                 key={project.number}
                 type="button"
                 onClick={() => setSelectedProject(project)}
-                className="group flex min-h-[230px] flex-col border border-white/10 bg-[#10100F] p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#B18A5A]/50 hover:bg-[#15130F] sm:p-6"
+                className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-4 py-7 text-left transition-colors duration-300 hover:bg-white/[0.025] sm:grid-cols-[3rem_minmax(0,1fr)_minmax(12rem,0.55fr)_auto] sm:items-center sm:gap-6 sm:py-8"
               >
-                <div className="mb-6 flex items-center justify-between">
-                  <span className="text-xs tracking-[0.2em] text-[#B18A5A]">
+                <div className="flex items-center justify-center pt-1 sm:pt-0">
+                  <span className="text-[10px] tracking-[0.16em] text-[#B18A5A]">
                     {project.number} / 07
                   </span>
-
-                  <div className="flex h-9 w-9 items-center justify-center border border-[#B18A5A]/25 text-[#B18A5A] transition-colors duration-300 group-hover:bg-[#B18A5A]/10">
-                    <Icon size={17} strokeWidth={1.4} />
-                  </div>
                 </div>
 
-                <div>
-                  <h3 className="text-lg font-medium leading-snug">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-3">
+                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B18A5A]/25 text-[#B18A5A] sm:flex">
+                      <Icon size={16} strokeWidth={1.4} />
+                    </span>
+                    <h3 className="text-lg font-medium leading-snug sm:text-xl">
                     {project.title}
-                  </h3>
+                    </h3>
+                  </div>
 
                   <p className="mt-1 text-xs text-[#B18A5A]/80">
                     {project.subtitle}
                   </p>
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-white/45">
+                  <p className="mt-3 max-w-3xl text-sm leading-6 text-white/55">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-white/35">
-                    Explore project
-                  </span>
+                <div className="col-span-2 flex flex-wrap gap-2 sm:col-span-1 sm:flex-col sm:items-start">
+                  {project.technologies.slice(0, 4).map((technology) => (
+                    <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-white/45">{technology}</span>
+                  ))}
+                </div>
 
+                <div className="flex items-center justify-end pt-1 sm:pt-0">
                   <ArrowUpRight
                     size={17}
                     className="shrink-0 text-[#B18A5A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -393,6 +402,19 @@ export default function SelectedWork() {
                   ))}
                 </div>
               </div>
+
+              {selectedProject.repositoryUrl ? (
+                <a
+                  href={selectedProject.repositoryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 inline-flex min-h-11 items-center gap-2 border border-[#B18A5A]/40 px-4 text-sm text-[#D6B58A] transition-colors hover:border-[#D6B58A] hover:bg-[#B18A5A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6B58A]"
+                >
+                  View source repository <ArrowUpRight size={16} />
+                </a>
+              ) : (
+                <p className="mt-8 text-xs text-white/40">Source repository link is not available yet.</p>
+              )}
 
               <div className="mt-8">
                 <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-[#B18A5A]">

@@ -34,12 +34,18 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  scrollbar-gutter: stable;
+}
 
 body {
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+  overflow-x: clip;
   background: var(--page-bg);
   color: var(--ink);
   transition: background-color 300ms ease, color 300ms ease;
@@ -52,6 +58,10 @@ section {
   background-color: var(--page-bg) !important;
   color: var(--ink) !important;
   transition: background-color 300ms ease, color 300ms ease;
+}
+
+section[id] {
+  scroll-margin-top: 6.5rem;
 }
 
 :root[data-theme="light"] section [class*="text-white/"],
