@@ -94,22 +94,28 @@ const milestones: Milestone[] = [
     ],
     type: "experience",
   },
-  {
-    id: 6,
-    period: "2026 – Present",
-    category: "PROFESSIONAL DEVELOPMENT",
-    title: "Forward Deployed Engineering",
-    place: "FDE Training",
-    description:
-      "Continuing to strengthen full-stack engineering skills while exploring modern AI technologies.",
-    details: [
-      "React and modern frontend development",
-      "Node.js, Python and FastAPI",
-      "Machine Learning and Deep Learning",
-      "AI Agents and Cloud technologies",
-    ],
-    type: "training",
-  },
+  
+{
+  id: 6,
+  period: "2026 – Present",
+  category: "PROFESSIONAL DEVELOPMENT",
+  title: "Forward Deployed Engineering",
+  place: "FDE Training Program",
+  description:
+    "Developing the ability to identify real-world technical challenges and engineer practical, scalable software and AI solutions through problem discovery, system integration and end-to-end solution delivery.",
+  details: [
+    "Problem discovery, requirement analysis and translating business challenges into technical solutions",
+    "Solution architecture, system design and end-to-end application development",
+    "Full-stack engineering using React, TypeScript, Node.js and modern web technologies",
+    "Backend engineering, REST API development, database design and third-party integrations",
+    "Applied AI engineering, LLM integration, prompt engineering, RAG pipelines and AI agents",
+    "Machine Learning, Deep Learning and data-driven application development",
+    "Cloud technologies, deployment workflows, debugging and production-oriented testing",
+    "Building, integrating and iterating on practical solutions based on real-world requirements",
+  ],
+  type: "training",
+},
+
 ];
 
 function getMilestoneIcon(type: Milestone["type"]) {
