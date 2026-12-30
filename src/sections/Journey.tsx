@@ -98,7 +98,7 @@ const milestones: Milestone[] = [
     id: 6,
     period: "2026 – Present",
     category: "PROFESSIONAL DEVELOPMENT",
-    title: "Full Stack Development Engineering",
+    title: "Forward Deployed Engineering",
     place: "FDE Training",
     description:
       "Continuing to strengthen full-stack engineering skills while exploring modern AI technologies.",
